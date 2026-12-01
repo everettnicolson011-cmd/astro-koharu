@@ -15,7 +15,7 @@ site:
   alternate: lhrita # 网站英文名称 用于页脚、Logo、@ handle 等
   subtitle: lhrita 日记 # 网站副标题
   name: lhrita # 作者名称 - 请修改为你的名字
-  description: lhrita 日记 # 网站描述
+  description: 偶尔写点东西 # 网站描述
   avatar: /img/avatar.webp # 网站头像
   showLogo: false # 是否显示图形 Logo；默认显示站点名称，启用后可替换 src/assets/svg/logo.svg
   author: lhrita # 作者名称 - 请修改为你的名字
@@ -27,7 +27,9 @@ site:
     - lhrita
     - 凌寒
     - kpop
-    - 博客
+    - 日记
+    - 阅读笔记
+    - 剪辑
     # 请根据你的网站内容添加关键词
   # breadcrumbHome: 首页  # 面包屑导航中首页的显示名称（默认: '首页'）
   # icp:                         # ICP 备案号（可自定义链接）
@@ -96,15 +98,15 @@ categoryMap:
 featuredCategories:
   - link: diary
     label: 日记
-    image: /img/cover/2.webp
+    image: /img/cover/5.webp
     description: 记录日常生活
   - link: reading
     label: 阅读笔记
-    image: /img/cover/4.webp
+    image: /img/cover/6.webp
     description: 阅读与思考
   - link: creation
     label: 创作
-    image: /img/cover/1.webp
+    image: /img/cover/7.webp
     description: 记录创作历程
   - link: life # 对应 categoryMap 中 随笔: life
     label: 随笔
@@ -180,37 +182,26 @@ featuredSeries:
 # 添加新平台：复制现有配置块，修改键名和各字段值即可
 # -----------------------------------------------------------------------------
 social:
+  tiktok:
+    url: https://www.tiktok.com/@lh_sooyaaa
+    icon: ri:tiktok-fill
+    color: '#000000'
+  instagram:
+    url: https://www.instagram.com/lh_sooyaaa/
+    icon: ri:instagram-line
+    color: '#E4405F'
+  twitter:
+    url: https://x.com/LingHan_sooyaaa
+    icon: ri:twitter-x-fill
+    color: '#000000'
   github:
-    url: https://github.com/everettnicolson011-cmd # 替换为你的 GitHub 链接
-    icon: ri:github-fill # Remix Icon 的 GitHub 图标
-    color: '#191717' # (可选) 图标颜色
-  # email:
-  #   url: mailto:your@email.com # 替换为你的邮箱，需加 mailto: 前缀
-  #   icon: ri:mail-line
-  #   color: '#55acd5'
+    url: https://github.com/everettnicolson011-cmd
+    icon: ri:github-fill
+    color: '#191717'
   rss:
-    url: /rss.xml # 站内 RSS 订阅地址
+    url: /rss.xml
     icon: ri:rss-line
-    color: '#ff6600'
-  # -------------------------------------------------------------------------
-  # 以下是更多可选的社交平台配置示例，取消注释并修改即可启用：
-  # -------------------------------------------------------------------------
-  # twitter:
-  #   url: https://x.com/your-handle
-  #   icon: ri:twitter-fill
-  #   color: '#4b9ae4'
-  # bilibili:
-  #   url: https://space.bilibili.com/your-id
-  #   icon: ri:bilibili-fill
-  #   color: '#da708a'
-  # zhihu:
-  #   url: https://www.zhihu.com/people/your-id
-  #   icon: ri:zhihu-fill
-  #   color: '#1e88e5'
-  # music:
-  #   url: https://music.163.com/#/user/home?id=your-id
-  #   icon: ri:netease-cloud-music-line
-  #   color: '#e60026'
+    color: '#FF6600'
 
 # =============================================================================
 # Friends Links
@@ -248,9 +239,9 @@ friends:
       description: 喜欢阅读、推荐给大家的博客。
   intro:
     title: 友情链接 # 页面标题
-    subtitle: 欢迎交换友链！ # 页面副标题
+    subtitle: 值得收藏的网站 # 页面副标题
     applyTitle: 申请友链 # 申请区块标题
-    applyDesc: 请在本页留言，格式如下 # 申请说明
+    applyDesc: 此功能暂时关闭 # 申请说明
     exampleYaml: | # 申请格式示例，会显示在页面上
       - site: 你的博客名称 # 站点名称
         url: https://your-blog.com/ # 站点网址
@@ -513,9 +504,9 @@ colophon:
 # 加密文章（password）不提供原文，也不显示这些按钮
 # -----------------------------------------------------------------------------
 postActions:
-  copyMarkdown: true
-  downloadMarkdown: true
-  openInEditor: off
+  copyMarkdown: false
+  downloadMarkdown: false
+  openInEditor: "off"
 
 # =============================================================================
 # Navigation Routes
@@ -729,7 +720,7 @@ comment:
 # -----------------------------------------------------------------------------
 analytics:
   umami:
-    enabled: true
+    enabled: false
     id: your-umami-id
     endpoint: https://stats.example.com
     # statistics_display:
@@ -761,24 +752,18 @@ seo:
 # Christmas/Seasonal Features
 # =============================================================================
 bgm:
-  enabled: true  # (有 audio 时自动启用，显式 false 可禁用)
+  enabled: false  # (有 audio 时自动启用，显式 false 可禁用)
   # metingApi: https://163.hyc.moe/  # Meting API 地址，默认为 https://163.hyc.moe/，推荐自部署
-  audio:
-    - title: 最爱山山
-      list:
-        - https://music.163.com/playlist?id=8676645748
-    - title: Love Vocaloid
-      list:
-        - https://music.163.com/playlist?id=8882890045
+  audio: [] 
 
 christmas:
   enabled: true # 总开关
   features: # 各功能独立开关
-  snowfall: true # 飘雪效果
-  christmasColorScheme: true # 圣诞配色
-  christmasCoverDecoration: true # 封面装饰
-  christmasHat: true # 头像圣诞帽
-  readingTimeSnow: true # 阅读时间雪花图标
+    snowfall: true # 飘雪效果
+    christmasColorScheme: true # 圣诞配色
+    christmasCoverDecoration: true # 封面装饰
+    christmasHat: true # 头像圣诞帽
+    readingTimeSnow: true # 阅读时间雪花图标
   snowfall: # 飘雪参数配置
     speed: 0.5 # 下落速度 (0-1)
     intensity: 0.7 # 雪花密度 (0-1)
@@ -797,10 +782,6 @@ christmas:
 #   label: 导航显示名称（可选，默认：追番）
 #   icon: 导航图标，Iconify 格式（可选，默认：ri:bilibili-fill）
 # -----------------------------------------------------------------------------
-bangumi:
-  userId: cosine
-  # label: 追番
-  # icon: ri:bilibili-fill
 
 # =============================================================================
 # Development Tools (Dev Only)
