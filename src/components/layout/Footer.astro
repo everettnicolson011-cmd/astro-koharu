@@ -79,7 +79,7 @@ const startYear = siteConfig?.startYear ?? currentYear;
       <SakuraSVG className="mx-1 size-5 animate-spin text-[#FFC0CB] duration-10000" />
       <span class="author font-medium opacity-75" itemprop="copyrightHolder">
         {siteConfig.name}
-        {siteConfig?.alternate ? `@${siteConfig.alternate}` : ''}
+
       </span>
     </div>
 
@@ -96,9 +96,13 @@ const startYear = siteConfig?.startYear ?? currentYear;
       </div>
     )}
 
-    <!-- Powered By -->
     <div class="text-muted-foreground/80 flex items-center gap-2 text-xs">
-      <span class="opacity-75">Powered by theme</span>
+      <a href="/image-credits.txt" class="footer-link">{({zh: '图片署名', en: 'Image credits', ja: '画像クレジット', ko: '이미지 출처'})[locale] ?? 'Image credits'}</a>
+      <span class="opacity-50">·</span>
+      <a href="https://github.com/everettnicolson011-cmd/astro-koharu" class="footer-link" target="_blank" rel="noreferrer">
+        {({zh: '站点源码', en: 'Site source', ja: 'サイトのソース', ko: '사이트 소스'})[locale] ?? 'Site source'}
+      </a>
+      <span class="opacity-50">·</span>
       <a
         href="https://github.com/cosZone/astro-koharu"
         target="_blank"
@@ -107,7 +111,7 @@ const startYear = siteConfig?.startYear ?? currentYear;
         astro-koharu
       </a>
       <span class="opacity-50">·</span>
-      <span class="opacity-75">Inspired by</span>
+
       <a
         href="https://github.com/amehime/hexo-theme-shoka"
         target="_blank"

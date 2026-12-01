@@ -10,7 +10,7 @@ import { defaultLocale, getHtmlLang, localeList, localizedPath, t } from '@/i18n
 // pre-rendered per locale. It ships the default locale and re-localizes itself from
 // the requested pathname on load (see the inline script at the end of the template).
 const locale = defaultLocale;
-const title = `404 - ${t(locale, 'notFound.title')}`;
+const title = `404 · ${t(locale, 'notFound.title')}`;
 const description = t(locale, 'notFound.description');
 
 const localeCopy = Object.fromEntries(
@@ -32,9 +32,9 @@ const localeCopy = Object.fromEntries(
 const DEBUG_CAT_STATE = false;
 ---
 
-<Layout locale={locale} title={title} description={description}>
+<Layout locale={locale} title={title} description={description} heroImage="/img/404.webp">
   <TwoColumnLayout>
-    <Cover slot="cover" title="404" />
+    <Cover slot="cover" title="404" image="/img/404.webp" />
     <HomeSider slot="sider" />
       <div class:list={['cat-404-container', { 'debug-paused': DEBUG_CAT_STATE }]}>
         <svg class="cat-404" viewBox="0 0 600 350" xmlns="http://www.w3.org/2000/svg">

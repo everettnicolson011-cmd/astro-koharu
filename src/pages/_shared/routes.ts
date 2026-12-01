@@ -6,7 +6,7 @@
  */
 
 import { PAGINATION } from '@constants/layout';
-import { editorConfig, postActionsConfig } from '@lib/config/site';
+import { editorConfig, postActionsConfig, siteConfig } from '@lib/config/site';
 import {
   getCategoryLinks,
   getCategoryList,
@@ -48,9 +48,16 @@ export const tagRoute = localePaths(async ({ locale }) => {
 
 export const categoryRoute = localePaths(async ({ locale }) => {
   const { categories } = await getCategoryList(locale);
-  return getCategoryLinks(categories, '').map((link) => {
+  const links = new Set([
+    ...getCategoryLinks(categories, ''),
+    ...(siteConfig.featuredCategories ?? []).map(({ link }) => link),
+  ]);
+  return Array.from(links, (link) => {
     const path = link.split('/').map(getCategoryNameByLink);
-    return { params: { slug: link }, props: { category: categoryAtPath(categories, path), path } };
+    return {
+      params: { slug: link },
+      props: { category: categoryAtPath(categories, path) ?? { name: path.at(-1) ?? link }, path },
+    };
   });
 });
 

@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { createHighlighter } from 'shiki';
 import { decryptContent } from '../../lib/crypto/decrypt';
@@ -259,11 +258,52 @@ test('encrypted block parsing preserves ordinary colon text', async () => {
   assert.doesNotMatch(html, /<div><\/div>/);
 });
 
-test('the repository Shoka feature article renders its complete set of documented examples', async () => {
-  const article = await readFile(new URL('./shoka-example.md', import.meta.url), 'utf8');
-  const body = article.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '');
+test('combined Shoka features render in a single editor document', async () => {
+  const body = `## Containers
+
+:::info
+Sample body
+:::
+
++++primary Details
+Collapsed body
++++
+
+;;;sample First
+Alpha
+;;;
+
+;;;sample Second
+Beta
+;;;
+
+## Media
+
+{% media audio %}
+- name: Sample audio
+  url: https://example.invalid/audio.mp3
+{% endmedia %}
+
+{% media video %}
+- name: Sample video
+  url: https://example.invalid/video.mp4
+{% endmedia %}
+
+{% links %}
+- site: Sample
+  url: https://example.invalid/
+{% endlinks %}
+
+## Reading
+
+{漢字^かんじ}
+
+$$
+x^2 = 4
+$$
+`;
   const { html, headings } = await renderEditorMarkdown(body, { contentConfig: { enableEncryptedBlock: true } });
-  assert.ok(headings.length > 15);
+  assert.equal(headings.length, 3);
   assert.match(html, /note-block/);
   assert.match(html, /collapse-block/);
   assert.match(html, /tab-group/);

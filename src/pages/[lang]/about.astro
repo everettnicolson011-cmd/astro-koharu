@@ -1,6 +1,51 @@
 ---
+import PageLayout from '@layouts/PageLayout.astro';
 import { getLocaleStaticPaths } from '../_shared/utils';
-import AboutPage from '../about.md';
+
 export const getStaticPaths = getLocaleStaticPaths;
+const { locale } = Astro.props;
+const localized = {
+  en: [
+    'About me',
+    'Hi, I’m lhrita.',
+    'You can also call me 凌寒.',
+    'I like listening to music, editing videos and making 3D models. I also tinker with AI from time to time.',
+    'I made this site to keep a diary, jot down what I read and share things I make.',
+    'I write when I have something to say.',
+    'Find me online',
+  ],
+  ja: [
+    '自己紹介',
+    'こんにちは、lhrita です。',
+    '凌寒とも呼ばれています。',
+    '音楽を聴いたり、動画を編集したり、3D モデルを作ったりするのが好きです。たまに AI も触っています。',
+    '日記や読書の記録、自分で作ったものを残す場所として、このサイトを作りました。',
+    '更新は気が向いたときに。',
+    'SNS',
+  ],
+  ko: [
+    '소개',
+    '안녕하세요, lhrita입니다.',
+    '링한(凌寒)이라고 불러도 좋아요.',
+    '음악을 듣고 영상을 편집하고 3D 모델링을 하는 걸 좋아해요. 가끔 AI도 만져 봅니다.',
+    '일기와 독서 기록을 남기고, 직접 만든 것도 올리려고 이 사이트를 만들었어요.',
+    '글은 쓰고 싶을 때 씁니다.',
+    '소셜 링크',
+  ],
+} as const;
+const [title, hello, alias, interests, reason, frequency, links] = localized[locale as keyof typeof localized] ?? localized.en;
 ---
-<AboutPage />
+<PageLayout frontmatter={{ title, description: hello, comments: false }}>
+  <h2>{hello}</h2>
+  <p>{alias}</p>
+  <p>{interests}</p>
+  <p>{reason}</p>
+  <p>{frequency}</p>
+  <h3>{links}</h3>
+  <ul>
+    <li><a href="https://www.tiktok.com/@lh_sooyaaa">TikTok</a></li>
+    <li><a href="https://www.instagram.com/lh_sooyaaa/">Instagram</a></li>
+    <li><a href="https://x.com/LingHan_sooyaaa">X</a></li>
+    <li><a href="https://github.com/everettnicolson011-cmd">GitHub</a></li>
+  </ul>
+</PageLayout>

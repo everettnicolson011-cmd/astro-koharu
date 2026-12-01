@@ -17,6 +17,7 @@ export const RESERVED_ROUTES = new Set([
   'bangumi',
   'music',
   'editor',
+  'admin',
   '404',
   // Special files
   'rss.xml',

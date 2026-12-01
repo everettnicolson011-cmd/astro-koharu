@@ -1,8 +1,11 @@
 import { defineCollection } from 'astro:content';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { COLOPHON_PLACEMENTS, COLOPHON_TONES } from '@lib/config/colophon';
 import { BLOG_CONTENT_GLOB_PATTERN } from '@lib/content/glob';
 import { parseDateInSiteTimezone, reinterpretUtcAsTimezone } from '@lib/date';
-import { glob } from 'astro/loaders';
+import { glob, type Loader } from 'astro/loaders';
 import { z } from 'astro/zod';
 import type { BlogSchema, BlogSchemaInput } from 'types/blog';
 
@@ -42,8 +45,21 @@ const colophonEntrySchema = z.union([
   }),
 ]);
 
+const markdown = glob({ pattern: BLOG_CONTENT_GLOB_PATTERN, base: './src/content/blog' });
+const blogLoader: Loader = {
+  ...markdown,
+  async load(context) {
+    const root = fileURLToPath(context.config.root);
+    // Astro's glob loader can return before removing old entries when its last Markdown file is removed.
+    for (const [id, post] of context.store.entries()) {
+      if (post.filePath && !existsSync(resolve(root, post.filePath))) context.store.delete(id);
+    }
+    await markdown.load(context);
+  },
+};
+
 const blogCollection = defineCollection({
-  loader: glob({ pattern: BLOG_CONTENT_GLOB_PATTERN, base: './src/content/blog' }),
+  loader: blogLoader,
   schema: z.object({
     title: z.string(),
     description: z.string().optional(),

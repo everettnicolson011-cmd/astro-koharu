@@ -21,6 +21,7 @@ import { loadEnv } from 'vite';
 import svgr from 'vite-plugin-svgr';
 import YAML from 'yaml';
 import { editorIntegration } from './src/features/editor/integration.ts';
+import journalPagesBuild from './src/features/journal/pages-build.mjs';
 import { momentsRoutes } from './src/features/moments/integration/momentsRoutes.ts';
 import { normalizeContentConfig } from './src/lib/config/content.ts';
 import { normalizeEditorConfig } from './src/lib/config/editor.ts';
@@ -254,7 +255,7 @@ export default defineConfig({
       },
     },
     react(),
-    sitemap(),
+    sitemap({ filter: (page) => !/^\/(admin|editor)(?:\/|$)/.test(new URL(page).pathname) }),
     icon({
       include: Object.fromEntries(BUNDLED_ICON_SETS.map((set) => [set, ['*']])),
     }),
@@ -265,6 +266,7 @@ export default defineConfig({
     }),
     robotsTxt(robotsConfig || {}),
     ...(momentsConfig.enabled ? [momentsRoutes(momentsConfig)] : []),
+    journalPagesBuild(),
   ],
   ...(momentsConfig.enabled
     ? {

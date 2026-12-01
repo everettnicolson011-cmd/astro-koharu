@@ -1,0 +1,8 @@
+---
+import { getLocaleStaticPaths } from '../_shared/utils';
+import RssPage from '../rss.astro';
+
+export const getStaticPaths = getLocaleStaticPaths;
+const { locale } = Astro.props;
+---
+<RssPage locale={locale} />

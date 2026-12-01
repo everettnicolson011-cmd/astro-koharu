@@ -2,8 +2,10 @@
 import { socialConfig } from '@constants/site-config';
 import { Icon } from 'astro-icon/components';
 import { capitalize } from 'es-toolkit';
+import { getLocaleFromUrl, localizedPath } from '@/i18n';
 
 const links = Object.entries(socialConfig);
+const locale = getLocaleFromUrl(Astro.url.pathname);
 // The stacked sider fits six tiles a row; past that, split into even rows instead of leaving a lone straggler.
 const rows = Math.max(1, Math.ceil(links.length / 6));
 const columns = Math.ceil(links.length / rows);
@@ -20,12 +22,13 @@ const columns = Math.ceil(links.length / rows);
             class="social-link flex-center group relative isolate size-9 overflow-hidden rounded-xl transition-colors duration-300"
             style={color ? `--link-color: ${color}` : ''}
             data-platform={key}
-            href={url}
+            href={key === 'rss' ? localizedPath('/rss', locale) : url}
             title={capitalize(key)}
             data-tooltip-interactive="false"
             data-tooltip-placement="top"
             aria-label={capitalize(key)}
-            target="_blank"
+            target={key === 'rss' ? undefined : '_blank'}
+            rel={key === 'rss' ? undefined : 'noopener noreferrer'}
            >
             <Icon name={icon} class="inline-block size-5" />
             <span class="absolute inset-0 -z-10 -translate-x-full translate-y-full rounded-xl transition-transform duration-300 group-hover:translate-x-0 group-hover:translate-y-0" />
@@ -49,7 +52,7 @@ const columns = Math.ceil(links.length / rows);
   }
 
   /* 暗色模式下的特殊处理 */
-  :global(.dark) .social-link[data-platform='github'] {
+  :global(.dark) .social-link:is([data-platform='github'], [data-platform='tiktok'], [data-platform='twitter']) {
     color: hsl(var(--foreground));
   }
 </style>

@@ -66,7 +66,8 @@
     "docker:logs:dynamic": "docker compose -f docker/docker-compose.dynamic.yml logs -f",
     "acceptance": "pnpm build && node acceptance/scripts/run.mjs",
     "acceptance:report": "node acceptance/scripts/report.mjs",
-    "acceptance:open": "node acceptance/scripts/report.mjs && node acceptance/scripts/open.mjs"
+    "acceptance:open": "node acceptance/scripts/report.mjs && node acceptance/scripts/open.mjs",
+    "test:journal": "node --test tests/journal.test.mjs"
   },
   "dependencies": {
     "@antv/infographic": "^0.2.4",
@@ -116,8 +117,10 @@
     "date-fns-tz": "^3.2.0",
     "dompurify": "^3.4.16",
     "es-toolkit": "^1.42.0",
+    "fflate": "0.8.2",
     "foxact": "^0.2.49",
     "hast-util-to-html": "^9.0.5",
+    "jose": "6.2.3",
     "js-yaml": "^4.1.1",
     "marked": "^17.0.1",
     "mermaid": "^11.12.2",

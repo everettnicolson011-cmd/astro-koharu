@@ -1,0 +1,64 @@
+---
+import ThemeToggle from '@components/theme/ThemeToggle';
+import BootScripts from '@layouts/BootScripts.astro';
+import '@styles/index.css';
+import '../editor/editor.css';
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <title>登录 · lhrita 日记</title>
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <BootScripts />
+    <style is:inline>
+      /* Avoid taking a private-page snapshot during full-document auth redirects. */
+      @view-transition { navigation: none; }
+    </style>
+  </head>
+  <body data-pagefind-ignore="all" class="min-h-dvh grid place-items-center bg-background text-foreground p-4">
+    <main class="w-full max-w-sm rounded-xl bg-card border border-border shadow-box p-6">
+      <div class="flex items-center gap-3 mb-5">
+        <img src="/img/avatar.webp" width="52" height="52" alt="" class="rounded-full" />
+        <h1 class="grow text-2xl font-semibold">lhrita 日记</h1>
+        <ThemeToggle client:load locale="zh" />
+      </div>
+      <form class="grid gap-3" method="post" action="/admin/api/login">
+        <label class="grid gap-1">登录密钥
+          <input class="w-full rounded-md bg-background border border-border px-3 py-2" type="password" autocomplete="current-password" minlength="32" maxlength="128" required />
+        </label>
+        <button type="submit" class="editor-button editor-primary justify-center">登录</button>
+        <output class="text-destructive" role="alert"></output>
+      </form>
+    </main>
+  </body>
+</html>
+<script>
+  const form = document.querySelector('form')!;
+  const input = form.querySelector('input')!;
+  const button = form.querySelector('button')!;
+  const status = form.querySelector('output')!;
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    button.disabled = true;
+    status.textContent = '';
+    try {
+      const response = await fetch('/admin/api/login', {
+        method: 'POST',
+        cache: 'no-store',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key: input.value }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error);
+      input.value = '';
+      location.replace('/admin/');
+    } catch (failure) {
+      status.textContent = failure instanceof Error ? failure.message : '暂时无法登录';
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>

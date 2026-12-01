@@ -18,10 +18,9 @@ export async function GET(context: APIContext) {
 
   const response = await rss({
     title: siteConfig.title,
-    description: siteConfig.subtitle || 'No description',
+    description: siteConfig.description || siteConfig.title,
     site,
     trailingSlash: false,
-    stylesheet: '/rss/feed.xsl', // https://docs.astro.build/en/recipes/rss/#adding-a-stylesheet
     items: posts.slice(0, 20).map((post: BlogPost) => {
       // 获取分类数组
       const categoryArr = getCategoryArr(post.data.categories?.[0]);

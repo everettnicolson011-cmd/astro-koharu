@@ -45,10 +45,10 @@ export const icpConfig: { text: string; link?: string } | undefined = (() => {
   return raw;
 })();
 
-const { title, alternate, subtitle } = siteConfig;
+const { title } = siteConfig;
 
 export const seoConfig = {
-  title: `${alternate ? `${alternate} = ` : ''}${title}${subtitle ? ` = ${subtitle}` : ''}`,
+  title,
   description: siteConfig.description,
   keywords: siteConfig?.keywords?.join(',') ?? '',
   url: siteConfig.site,

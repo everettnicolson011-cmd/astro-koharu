@@ -25,9 +25,10 @@ export interface CoverProps {
   title?: string;
   /** Utility pages can opt into a shorter cover with a neutral loading surface. */
   compact?: boolean;
+  image?: string;
 }
 
-const { data, title, compact = false } = Astro.props as CoverProps;
+const { data, title, compact = false, image = defaultHeroImage } = Astro.props as CoverProps;
 
 const { date, updated, title: dataTitle, draft } = data?.data ?? {};
 
@@ -35,7 +36,7 @@ const readState = data ? getPostReadingTime(data) : null;
 const isDraft = import.meta.env.DEV && draft === true;
 
 // 获取横幅图片的 LQIP 样式
-const bannerLqipStyle = compact ? undefined : getLqipStyle('/img/site_header_1920.webp');
+const bannerLqipStyle = compact ? undefined : getLqipStyle(image);
 
 const locale = getLocaleFromUrl(Astro.url.pathname);
 
@@ -140,25 +141,26 @@ const copyFailedLabel = t(locale, 'common.copyFailed');
           <h1 class="motion-rise shadow-text font-chill-round mt-3 text-5xl/[1.2] font-bold tracking-widest" style="--i: 1">
             {siteConfig?.title}
           </h1>
-          <p class="motion-rise shadow-text mt-5 text-sm tracking-[0.2em]" style="--i: 2">= {siteConfig?.subtitle} =</p>
+          {siteConfig.subtitle && <p class="motion-rise shadow-text mt-5 text-sm" style="--i: 2">{siteConfig.subtitle}</p>}
         </>
       )
     }
   </div>
   <div
     class:list={['relative -z-10 h-full min-h-60 w-full', compact && 'bg-card']}
-    transition:persist={Astro.isPrerendered ? 'page-cover-banner' : 'page-cover-banner-runtime'}
+    transition:persist={image === defaultHeroImage ? (Astro.isPrerendered ? 'page-cover-banner' : 'page-cover-banner-runtime') : undefined}
     id="banner-box"
     style={bannerLqipStyle}
   >
     {Astro.isPrerendered ? <HeroImage
+      image={image}
       alt=""
       class="h-full w-full object-cover"
       sizes="100vw"
       loading="eager"
       fetchpriority="high"
       decoding="async"
-    /> : <img src={defaultHeroImage} srcset={defaultHeroSrcset} alt="" class="h-full w-full object-cover" width="1928" height="1080" sizes="100vw" loading="eager" fetchpriority="high" decoding="async" />}
+    /> : <img src={image} srcset={image === defaultHeroImage ? defaultHeroSrcset : undefined} alt="" class="h-full w-full object-cover" width="1920" height="1080" sizes="100vw" loading="eager" fetchpriority="high" decoding="async" />}
   </div>
   <WaveSvg />
 </div>

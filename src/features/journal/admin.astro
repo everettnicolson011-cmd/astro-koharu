@@ -1,0 +1,31 @@
+---
+import BootScripts from '@layouts/BootScripts.astro';
+import { colophonConfig } from '@lib/config/site';
+import { buildEditorColophon } from '../editor/colophon-dictionary';
+import Journal from './Journal';
+import '@styles/index.css';
+import '../editor/editor.css';
+import './journal.css';
+
+const colophon = buildEditorColophon(colophonConfig);
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <title>写作室 · lhrita 日记</title>
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <BootScripts />
+    <style is:inline>
+      /* Avoid taking a private-page snapshot during full-document auth redirects. */
+      @view-transition { navigation: none; }
+    </style>
+  </head>
+  <script>
+    window.addEventListener('pagehide', (event) => { if (event.persisted) document.body.hidden = true; });
+    window.addEventListener('pageshow', (event) => { if (event.persisted) location.reload(); });
+  </script>
+  <body class="editor-page" data-pagefind-ignore="all"><Journal client:only="react" colophon={colophon} /></body>
+</html>

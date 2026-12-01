@@ -22,12 +22,13 @@ export interface CodeEditorHandle {
 interface Props {
   source: string;
   draftId: string;
+  keepHistory?: boolean;
   onChange: (source: string) => void;
   onSelectionChange?: (position: { line: number; column: number }) => void;
   ref?: Ref<CodeEditorHandle>;
 }
 
-export default function CodeEditor({ source, draftId, onChange, onSelectionChange, ref }: Props) {
+export default function CodeEditor({ source, draftId, keepHistory = true, onChange, onSelectionChange, ref }: Props) {
   const container = useRef<HTMLDivElement>(null);
   const view = useRef<EditorView | null>(null);
   const persistHistory = useRef<() => void>(() => {});
@@ -88,19 +89,20 @@ export default function CodeEditor({ source, draftId, onChange, onSelectionChang
     };
     let state: EditorState | null = null;
     try {
-      state = restoreEditorHistory(sessionStorage, draftId, initial.current, config);
+      if (keepHistory) state = restoreEditorHistory(sessionStorage, draftId, initial.current, config);
     } catch {
       // Storage access can be unavailable; the source editor still works.
     }
     const editor = new EditorView({ parent: container.current, state: state ?? EditorState.create(config) });
     const saveHistory = () => {
+      if (!keepHistory) return;
       try {
         saveEditorHistory(sessionStorage, draftId, editor.state);
       } catch {
         // A page reload must not depend on session storage being available.
       }
     };
-    window.addEventListener('pagehide', saveHistory);
+    if (keepHistory) window.addEventListener('pagehide', saveHistory);
     persistHistory.current = saveHistory;
     view.current = editor;
     reportSelection(editor.state);
@@ -113,7 +115,7 @@ export default function CodeEditor({ source, draftId, onChange, onSelectionChang
       view.current = null;
       persistHistory.current = () => {};
     };
-  }, [draftId]);
+  }, [draftId, keepHistory]);
 
   useEffect(() => {
     const editor = view.current;

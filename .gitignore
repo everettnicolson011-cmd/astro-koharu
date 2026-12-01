@@ -37,3 +37,7 @@ pnpm-debug.log*
 
 # Backup files
 backups/
+
+# Local Pages credentials and database
+.dev.vars*
+.wrangler/

@@ -74,10 +74,9 @@ const PAGE_MODULES = import.meta.glob('/src/pages/**/*.{astro,md,mdx,ts}');
 
 /** Root routes that intentionally have no `[lang]/` mirror. */
 const MIRROR_EXEMPT = new Set([
+  'journal-release.json',
   // Static hosts serve a single /404.html; the page localizes itself at runtime.
   '404',
-  // Locale-agnostic RSS stylesheet asset.
-  'rss/feed.xsl',
   // The first editor release is one shared Chinese workbench, including its preview frame.
   'editor/index',
   'editor/preview',

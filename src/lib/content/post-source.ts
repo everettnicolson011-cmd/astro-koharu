@@ -1,3 +1,4 @@
+import { hasEncryptedBlock } from './encrypted-block.js';
 /**
  * Raw Markdown source of a post, served at `<post url>.md` for the post page's
  * copy / download / open-in-writing-room actions.
@@ -16,14 +17,12 @@ export function isPostSourceEnabled(config: ResolvedPostActionsConfig, editorEna
   return config.copyMarkdown || config.downloadMarkdown || isOpenInEditorAvailable(config, editorEnabled, isDev);
 }
 
-const ENCRYPTED_BLOCK = /^[ \t]*:{3,}[ \t]*encrypted\b/m;
-
 /**
  * Encrypted posts and posts with `:::encrypted` blocks would leak plaintext and passwords;
  * drafts stay unpublished in production.
  */
 export function isPostSourcePublic(data: PostSourceVisibility, body: string | undefined, isProd: boolean): boolean {
-  if (data.password || ENCRYPTED_BLOCK.test(body ?? '')) return false;
+  if (data.password || hasEncryptedBlock(body ?? '')) return false;
   return !(isProd && data.draft === true);
 }
 

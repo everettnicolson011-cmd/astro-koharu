@@ -8,7 +8,7 @@ test('snowfall releases rendering on reduced motion and bounds normal rendering 
     const proto = WebGL2RenderingContext.prototype;
     const draw = proto.drawElements;
     proto.drawElements = function (...args) {
-      draws++;
+      if (this.canvas instanceof HTMLCanvasElement && this.canvas.closest('#snowfall-fixture')) draws++;
       return draw.apply(this, args);
     };
   });

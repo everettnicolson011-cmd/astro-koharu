@@ -20,3 +20,4 @@ description: "关于 lhrita"
 - [TikTok](https://www.tiktok.com/@lh_sooyaaa)
 - [Instagram](https://www.instagram.com/lh_sooyaaa/)
 - [X](https://x.com/LingHan_sooyaaa)
+- [GitHub](https://github.com/everettnicolson011-cmd)

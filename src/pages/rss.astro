@@ -1,0 +1,56 @@
+---
+import { siteConfig } from '@constants/site-config';
+import PageLayout from '@layouts/PageLayout.astro';
+import { defaultLocale, getLocaleLabel, localeList, localizedPath } from '@/i18n';
+
+const { locale = defaultLocale } = Astro.props;
+const labels = {
+  zh: ['RSS 订阅', '订阅地址', '复制', '已复制', '请手动复制'],
+  en: ['RSS feeds', 'Feed URL', 'Copy', 'Copied', 'Copy manually'],
+  ja: ['RSS 購読', 'フィード URL', 'コピー', 'コピーしました', '手動でコピーしてください'],
+  ko: ['RSS 구독', '피드 주소', '복사', '복사됨', '직접 복사해 주세요'],
+} as const;
+const [title, address, copy, copied, failed] = labels[locale as keyof typeof labels] ?? labels.zh;
+---
+<PageLayout frontmatter={{ title, description: title, comments: false }}>
+  <div class="not-prose grid gap-4">
+    {localeList.map((feedLocale) => {
+      const url = new URL(localizedPath('/rss.xml', feedLocale), Astro.site ?? siteConfig.site).href;
+      return (
+        <div class="rounded-xl border border-border bg-card p-4" data-feed>
+          <label class="block text-sm font-medium">
+            {getLocaleLabel(feedLocale)} · {address}
+            <span class="mt-2 flex flex-wrap items-center gap-2">
+              <input type="url" readonly value={url} class="min-w-0 grow rounded-md border border-border bg-background px-3 py-2" />
+              <button type="button" class="rounded-md bg-primary/10 px-3 py-2 text-primary hover:bg-primary/20" data-copy-feed data-copy-label={copy} data-copied={copied} data-failed={failed}>{copy}</button>
+              <a href={url} class="px-2 py-2 text-sm text-muted-foreground">XML</a>
+            </span>
+          </label>
+          <span class="sr-only" role="status"></span>
+        </div>
+      );
+    })}
+  </div>
+</PageLayout>
+
+<script>
+  document.addEventListener('click', async (event) => {
+    if (!(event.target instanceof Element)) return;
+    const button = event.target.closest<HTMLButtonElement>('[data-copy-feed]');
+    const feed = button?.closest('[data-feed]');
+    const input = feed?.querySelector('input');
+    const status = feed?.querySelector('[role="status"]');
+    if (!button || !input || !status) return;
+    try {
+      await navigator.clipboard.writeText(input.value);
+      status.textContent = button.dataset.copied ?? '';
+      const label = button.dataset.copyLabel ?? '';
+      button.textContent = status.textContent;
+      window.setTimeout(() => { if (button.isConnected) button.textContent = label; }, 1300);
+    } catch {
+      input.focus();
+      input.select();
+      status.textContent = button.dataset.failed ?? '';
+    }
+  });
+</script>

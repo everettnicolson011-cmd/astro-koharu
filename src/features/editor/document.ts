@@ -71,10 +71,10 @@ export function documentTitle(source: string): string {
   return typeof data.title === 'string' && data.title.trim() ? data.title : '未命名文章';
 }
 
-export function createEditorSource(): string {
+export function createEditorSource(body = ''): string {
   const now = new Date();
-  const date = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} 12:00:00`;
-  return `---\ntitle: 新的一篇\ndate: ${date}\ntags: []\ncategories: []\ndraft: true\n---\n\n# 从这里开始\n\n写下你的想法。右侧是博客实际的排版，手机上可以切换到预览。\n\n:::info\n打开「语法手册」，试试提醒块、标签卡、公式和更多 Shoka 语法。\n:::\n`;
+  const date = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  return `---\ntitle: 新的一篇\ndate: ${date}\ntags: []\ncategories: []\ndraft: true\n---\n\n${body}`;
 }
 
 export function markdownFilename(source: string): string {

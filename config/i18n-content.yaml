@@ -14,6 +14,9 @@
 
 en:
   categories:
+    diary: Diary
+    reading: Reading Notes
+    creation: Creative Work
     life: Life
     note: Notes
     tools: Tools
@@ -22,12 +25,17 @@ en:
     css: CSS
     anime: Anime
 
-  series:
-    weekly:
-      label: My Weekly
-      fullName: My Tech Weekly
 
   featuredCategories:
+    diary:
+      label: Diary
+      description: Everyday life
+    reading:
+      label: Reading Notes
+      description: Reading and reflection
+    creation:
+      label: Creative Work
+      description: A record of things I make
     life:
       label: Life
       description: Life journals and essays
@@ -54,6 +62,9 @@ en:
 
 ja:
   categories:
+    diary: 日記
+    reading: 読書ノート
+    creation: 創作
     life: 日常
     note: ノート
     tools: ツール
@@ -62,12 +73,17 @@ ja:
     css: CSS
     anime: アニメ
 
-  series:
-    weekly:
-      label: 週間ダイジェスト
-      fullName: テック週間ダイジェスト
 
   featuredCategories:
+    diary:
+      label: 日記
+      description: 日々の記録
+    reading:
+      label: 読書ノート
+      description: 読んだ本と考えたこと
+    creation:
+      label: 創作
+      description: 創作の記録
     life:
       label: 日常
       description: 日常の記録とエッセイ
@@ -94,6 +110,9 @@ ja:
 
 ko:
   categories:
+    diary: 일기
+    reading: 독서 노트
+    creation: 창작
     life: 에세이
     note: 노트
     tools: 도구
@@ -102,12 +121,17 @@ ko:
     css: CSS
     anime: 애니메이션
 
-  series:
-    weekly:
-      label: 나의 주간지
-      fullName: 나의 기술 주간지
 
   featuredCategories:
+    diary:
+      label: 일기
+      description: 일상의 기록
+    reading:
+      label: 독서 노트
+      description: 책을 읽고 떠올린 생각
+    creation:
+      label: 창작
+      description: 창작 과정의 기록
     life:
       label: 에세이
       description: 일상 기록, 이런저런 생각들

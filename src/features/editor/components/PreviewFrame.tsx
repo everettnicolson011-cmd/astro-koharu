@@ -5,9 +5,10 @@ interface Props {
   mode?: 'body' | 'article';
   example?: boolean;
   ogEndpoint?: string;
+  privatePreview?: boolean;
 }
 
-export default function PreviewFrame({ source, mode = 'body', example = false, ogEndpoint }: Props) {
+export default function PreviewFrame({ source, mode = 'body', example = false, ogEndpoint, privatePreview = false }: Props) {
   const frame = useRef<HTMLIFrameElement>(null);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState('');
@@ -58,9 +59,9 @@ export default function PreviewFrame({ source, mode = 'body', example = false, o
       {error && <output className="editor-error">{error}</output>}
       <iframe
         ref={frame}
-        src="/editor/preview"
+        src={privatePreview ? '/admin/preview/' : '/editor/preview'}
         title={example ? '语法效果示例' : '实际博文实时预览'}
-        sandbox="allow-scripts allow-same-origin allow-popups"
+        sandbox={privatePreview ? 'allow-scripts allow-same-origin' : 'allow-scripts allow-same-origin allow-popups'}
         loading={example ? 'lazy' : 'eager'}
       />
     </div>

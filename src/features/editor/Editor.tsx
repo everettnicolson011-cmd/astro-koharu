@@ -37,7 +37,19 @@ import { activeDraft, type DraftSummary, type EditorDraft, listDrafts, readDraft
 import { syntaxEntries } from './syntax';
 
 type Panel = 'drafts' | 'syntax' | 'properties' | 'copy' | 'service' | 'import' | null;
+export interface JournalPatch {
+  kind: 'source' | 'append' | 'cover';
+  value: string;
+}
+interface JournalEditor {
+  initialSource: string;
+  onEdit: (source: string) => void;
+  status: string;
+  patch?: JournalPatch;
+}
+
 interface Props {
+  journal?: JournalEditor;
   ogEndpoint?: string;
   colophon?: EditorColophonGroup[];
 }
@@ -58,9 +70,9 @@ function createDraft(source = createEditorSource(), filename?: string, importedF
   return { id: crypto.randomUUID(), title: documentTitle(source), source, updated: Date.now(), filename, importedFrom };
 }
 
-export default function Editor({ ogEndpoint = '/api/editor/og', colophon = [] }: Props) {
+export default function Editor({ journal, ogEndpoint = '/api/editor/og', colophon = [] }: Props) {
   const [previewEndpoint, setPreviewEndpoint] = useState(ogEndpoint);
-  const [draft, setDraft] = useState<EditorDraft>(() => createDraft());
+  const [draft, setDraft] = useState<EditorDraft>(() => createDraft(journal?.initialSource));
   const [drafts, setDrafts] = useState<DraftSummary[]>([]);
   const [initialized, setInitialized] = useState(false);
   const [panel, setPanel] = useState<Panel>(null);
@@ -98,7 +110,11 @@ export default function Editor({ ogEndpoint = '/api/editor/og', colophon = [] }:
     if (isDesktop || tab === 'preview') setPreviewMounted(true);
   }, [isDesktop, tab]);
 
+  const managed = !!journal;
+  const managedEdit = journal?.onEdit;
+  const patch = journal?.patch;
   useEffect(() => {
+    if (managed) return;
     try {
       setPreviewEndpoint(readOGEndpoint(localStorage, location.href) ?? ogEndpoint);
       setDrafts(listDrafts(localStorage));
@@ -192,10 +208,30 @@ export default function Editor({ ogEndpoint = '/api/editor/og', colophon = [] }:
     // article messages above still require the local CMS origin and the actual parent window.
     if (import.meta.env.DEV && window.parent !== window) window.parent.postMessage({ type: 'koharu-editor-ready' }, '*');
     return () => window.removeEventListener('message', receive);
-  }, [ogEndpoint]);
+  }, [ogEndpoint, managed]);
 
   useEffect(() => {
-    if (!initialized) return;
+    managedEdit?.(draft.source);
+  }, [draft.source, managedEdit]);
+
+  useEffect(() => {
+    if (!patch) return;
+    try {
+      const previous = current.current;
+      const source =
+        patch.kind === 'cover'
+          ? updateEditorProperty(previous.source, 'cover', patch.value)
+          : patch.kind === 'append'
+            ? previous.source.trimEnd() + '\n\n' + patch.value + '\n'
+            : patch.value;
+      setDraft({ ...previous, source });
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : '无法更新文章内容');
+    }
+  }, [patch]);
+
+  useEffect(() => {
+    if (!initialized || managed) return;
     const persist = () => {
       try {
         const value = draft;
@@ -217,7 +253,7 @@ export default function Editor({ ogEndpoint = '/api/editor/og', colophon = [] }:
       document.removeEventListener('visibilitychange', flush);
       window.removeEventListener('pagehide', persist);
     };
-  }, [initialized, draft]);
+  }, [initialized, draft, managed]);
 
   useEffect(() => {
     const viewport = window.visualViewport;
@@ -409,11 +445,6 @@ export default function Editor({ ogEndpoint = '/api/editor/og', colophon = [] }:
     setError('');
     window.parent.postMessage({ type: 'koharu-cms-save', postId: cms.postId, requestId, source }, cms.origin);
   };
-  const loadExample = async () => {
-    const { default: source } = await import('./shoka-example.md?raw');
-    activate(createDraft(source, 'shoka-features.md'));
-  };
-
   const action = (name: string, label: string, onClick: (event: MouseEvent<HTMLButtonElement>) => void, extra = '') => (
     <button type="button" className={`editor-button ${extra}`} onClick={onClick} title={label} aria-label={label}>
       <EditorIcon name={name} />
@@ -434,14 +465,14 @@ export default function Editor({ ogEndpoint = '/api/editor/og', colophon = [] }:
     >
       <header className="editor-header">
         <a className="editor-brand" href="/" title="返回博客">
-          <span>Koharu</span>
+          <span>lhrita</span>
           <small>写作室</small>
         </a>
         <div className="editor-document-name">
           <strong title={articleTitle}>{articleTitle}</strong>
           <span className="editor-document-meta" title={cms?.postId}>
             {cms && <span className="editor-cms-badge">CMS</span>}
-            <output>{status || (cms ? cms.postId : '草稿自动保存在此浏览器')}</output>
+            <output>{journal?.status ?? (status || (cms ? cms.postId : '草稿自动保存在此浏览器'))}</output>
           </span>
         </div>
         <div className="editor-header-actions">
@@ -466,9 +497,13 @@ export default function Editor({ ogEndpoint = '/api/editor/og', colophon = [] }:
       </header>
       <div className="editor-toolbar">
         <div className="editor-tools">
-          {action('draft', '草稿', (event) => openPanel('drafts', event.currentTarget))}
-          {iconAction('new', '新建', () => activate(createDraft()))}
-          {iconAction('import', '导入', () => importInput.current?.click())}
+          {!managed && (
+            <>
+              {action('draft', '草稿', (event) => openPanel('drafts', event.currentTarget))}
+              {iconAction('new', '新建', () => activate(createDraft()))}
+              {iconAction('import', '导入', () => importInput.current?.click())}
+            </>
+          )}
           <span className="editor-divider" />
           {toolbarFormats.map((id) => {
             const entry = syntaxEntries.find((item) => item.id === id);
@@ -543,6 +578,7 @@ export default function Editor({ ogEndpoint = '/api/editor/og', colophon = [] }:
             </small>
           </div>
           <CodeEditor
+            keepHistory={!managed}
             ref={editor}
             source={draft.source}
             draftId={draft.id}
@@ -587,15 +623,17 @@ export default function Editor({ ogEndpoint = '/api/editor/og', colophon = [] }:
           <div className="editor-pane-heading">
             <div className="editor-preview-tools">
               <span>实时预览</span>
-              <button
-                type="button"
-                className="editor-icon-button"
-                aria-label="链接预览服务"
-                title="链接预览服务"
-                onClick={(event) => openPanel('service', event.currentTarget)}
-              >
-                <EditorIcon name="service" />
-              </button>
+              {!managed && (
+                <button
+                  type="button"
+                  className="editor-icon-button"
+                  aria-label="链接预览服务"
+                  title="链接预览服务"
+                  onClick={(event) => openPanel('service', event.currentTarget)}
+                >
+                  <EditorIcon name="service" />
+                </button>
+              )}
             </div>
             <ViewSwitch
               label="预览范围"
@@ -607,15 +645,18 @@ export default function Editor({ ogEndpoint = '/api/editor/og', colophon = [] }:
               ]}
             />
           </div>
-          {previewMounted && <PreviewFrame source={draft.source} mode={mode} ogEndpoint={previewEndpoint} />}
+          {previewMounted && (
+            <PreviewFrame
+              source={draft.source}
+              mode={mode}
+              ogEndpoint={managed ? undefined : previewEndpoint}
+              privatePreview={managed}
+            />
+          )}
         </section>
       </div>
       <footer className="editor-status">
         <span>{draft.source.length.toLocaleString()} 字符</span>
-        <a href="/post/note/shoka-features" target="_blank" rel="noreferrer">
-          Shoka 语法演示
-          <EditorIcon name="external" />
-        </a>
       </footer>
       <nav className="editor-mobile-tabs" aria-label="写作室导航">
         <ViewSwitch
@@ -697,7 +738,14 @@ export default function Editor({ ogEndpoint = '/api/editor/og', colophon = [] }:
                 <SyntaxPanel
                   onInsert={insert}
                   onClose={() => closePanel()}
-                  renderExample={(source) => <PreviewFrame source={source} example ogEndpoint={previewEndpoint} />}
+                  renderExample={(source) => (
+                    <PreviewFrame
+                      source={source}
+                      example
+                      ogEndpoint={managed ? undefined : previewEndpoint}
+                      privatePreview={managed}
+                    />
+                  )}
                 />
               ) : (
                 <>
@@ -722,9 +770,6 @@ export default function Editor({ ogEndpoint = '/api/editor/og', colophon = [] }:
                       <p className="editor-muted">草稿只保存在当前浏览器，下载 Markdown 即可带走完整原文。</p>
                       <div className="editor-draft-actions">
                         {action('new', '新建文章', () => activate(createDraft()), 'editor-soft')}
-                        {action('sample', '载入 Shoka 示例', () => {
-                          void loadExample();
-                        })}
                       </div>
                       {drafts.map((entry) => (
                         <div key={entry.id} className="editor-draft-row" data-current={entry.id === draft.id}>

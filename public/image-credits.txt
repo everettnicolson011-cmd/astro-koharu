@@ -1,0 +1,55 @@
+lhrita 日记 · 图片署名 / Image credits
+
+img/site_header_*
+Babymonster Seattle.jpg — David Lee from Redmond, WA, USA
+https://commons.wikimedia.org/wiki/File:Babymonster_Seattle.jpg
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Changes: crop, resize, and WebP conversion.
+
+img/404.webp
+Babymonster Sep'24.png — 티비텐
+https://commons.wikimedia.org/wiki/File:Babymonster_Sep%2724.png
+CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+Changes: crop, resize, and WebP conversion.
+
+img/cover/5.webp
+Pharita Summer Sonic 2026.jpg — Farouk Azim
+https://commons.wikimedia.org/wiki/File:Pharita_Summer_Sonic_2026.jpg
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+Changes: crop, resize, and WebP conversion.
+
+img/cover/6.webp
+Adidas Orchard Ignition Event X Babymonster - Pharita 30082026.jpg — Asalover2004
+https://commons.wikimedia.org/wiki/File:Adidas_Orchard_Ignition_Event_X_Babymonster_-_Pharita_30082026.jpg
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+Changes: crop, resize, and WebP conversion.
+
+img/cover/7.webp
+Pharita SBS Gayo Daejeon 2025.jpg — Boby2006
+https://commons.wikimedia.org/wiki/File:Pharita_SBS_Gayo_Daejeon_2025.jpg
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Changes: crop, resize, and WebP conversion.
+
+img/cover/2.webp
+BabyMonster at SBS Radio on 20240428.jpg — SBS Radio
+https://commons.wikimedia.org/wiki/File:BabyMonster_at_SBS_Radio_on_20240428.jpg
+CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+Changes: crop, resize, and WebP conversion.
+
+img/cover/4.webp
+BABYMONSTER in Seattle.jpg — David Lee
+https://commons.wikimedia.org/wiki/File:BABYMONSTER_in_Seattle.jpg
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Changes: crop, resize, and WebP conversion.
+
+img/cover/1.webp
+Ahyeon Summer Sonic 2026.jpg — Farouk Azim
+https://commons.wikimedia.org/wiki/File:Ahyeon_Summer_Sonic_2026.jpg
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+Changes: crop, resize, and WebP conversion.
+
+img/cover/11.webp
+Rora Summer Sonic 2026.jpg — Farouk Azim
+https://commons.wikimedia.org/wiki/File:Rora_Summer_Sonic_2026.jpg
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+Changes: crop, resize, and WebP conversion.

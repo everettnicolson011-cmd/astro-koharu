@@ -5,6 +5,16 @@ import BootScripts from '@layouts/BootScripts.astro';
 import PreviewSurface from '../PreviewSurface';
 import '@styles/index.css';
 import '../editor.css';
+
+const config = Astro.url.pathname.startsWith('/admin/')
+  ? {
+      ...defaultContentConfig,
+      enableLinkEmbed: false,
+      enableOGPreview: false,
+      enableTweetEmbed: false,
+      enableCodePenEmbed: false,
+    }
+  : defaultContentConfig;
 ---
 <!doctype html>
 <html lang="zh">
@@ -13,9 +23,9 @@ import '../editor.css';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <meta name="description" content="实时预览 Markdown 博文的排版、代码高亮与图表效果。" />
-    <title>博文预览 · Koharu</title>
+    <title>博文预览 · lhrita 日记</title>
     <link rel="stylesheet" href="/katex/katex.min.css" />
     <BootScripts />
   </head>
-  <body class="editor-preview-page"><PreviewSurface client:only="react" config={defaultContentConfig} author={siteConfig.name} /></body>
+  <body class="editor-preview-page" data-pagefind-ignore="all"><PreviewSurface client:only="react" config={config} author={siteConfig.name} /></body>
 </html>
