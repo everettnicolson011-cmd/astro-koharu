@@ -775,9 +775,9 @@ christmas:
   enabled: true # 总开关
   features: # 各功能独立开关
   snowfall: true # 飘雪效果
-    christmasColorScheme: true # 圣诞配色
+  christmasColorScheme: true # 圣诞配色
   christmasCoverDecoration: true # 封面装饰
-    christmasHat: true # 头像圣诞帽
+  christmasHat: true # 头像圣诞帽
   readingTimeSnow: true # 阅读时间雪花图标
   snowfall: # 飘雪参数配置
     speed: 0.5 # 下落速度 (0-1)
