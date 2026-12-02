@@ -114,7 +114,7 @@ if (momentsConfig.enabled) {
 
 /**
  * Vite plugin for conditional Three.js bundling
- * When christmas snowfall is disabled, replaces SnowfallCanvas with a noop component
+ * When christmas snowfall is disabled, replaces SnowfallLayers with a noop component
  * This saves ~879KB from the bundle
  */
 function conditionalSnowfall() {
@@ -128,14 +128,14 @@ function conditionalSnowfall() {
     resolveId(id) {
       if (id === VIRTUAL_ID) return RESOLVED_ID;
       // Redirect the alias import to virtual module when disabled
-      if (!isEnabled && id === '@components/christmas/SnowfallCanvas') {
+      if (!isEnabled && id === '@components/christmas/SnowfallLayers') {
         return RESOLVED_ID;
       }
     },
     load(id) {
       if (id === RESOLVED_ID) {
         // Return noop component when christmas is disabled
-        return 'export function SnowfallCanvas() { return null; }';
+        return 'export function SnowfallLayers() { return null; }';
       }
     },
   };

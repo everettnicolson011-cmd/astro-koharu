@@ -1,12 +1,16 @@
 ---
 interface Props {
   locale: string;
+  includeChillBold?: boolean;
 }
 
 const fonts =
   Astro.props.locale === 'ja'
     ? ['/fonts/GenJyuuGothic-P-Regular/result.css', '/fonts/GenJyuuGothic-P-Bold/result.css']
-    : ['/fonts/ChillRoundFRegular/result.css', '/fonts/ChillRoundFBold/result.css'];
+    : [
+        '/fonts/ChillRoundFRegular/result.css',
+        ...(Astro.props.includeChillBold === false ? [] : ['/fonts/ChillRoundFBold/result.css']),
+      ];
 ---
 
 {fonts.map(href => <meta name="koharu-font" content={href} data-rounded-font />)}

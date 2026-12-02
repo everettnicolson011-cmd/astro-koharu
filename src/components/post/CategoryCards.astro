@@ -1,4 +1,5 @@
 ---
+import ResponsiveImage from '@components/common/ResponsiveImage.astro';
 import { Badge } from '@components/ui/badge';
 import { Button } from '@components/ui/button';
 import { categoryMap } from '@constants/category';
@@ -64,10 +65,13 @@ const categoryPosts: CategoryWithPosts[] = await Promise.all(
       return (
         <FlippedCard className="motion-reveal">
           <div slot="front" class="flex-center relative h-full rounded-md px-2 py-4">
-            <img
+            <ResponsiveImage
               style={getLqipStyle(category.image)}
               src={category.image}
-              alt={category.label}
+              alt={category.label ?? displayName}
+              candidateWidths={[400, 480, 640]}
+              maxWidth={800}
+              sizes="(max-width: 768px) calc(100vw - 3rem), (max-width: 1024px) calc(50vw - 2rem), 480px"
               loading="lazy"
               decoding="async"
               class="absolute inset-0 -z-10 h-full w-full rounded-md object-cover"

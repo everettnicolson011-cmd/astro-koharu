@@ -233,6 +233,13 @@ test('draft revisions, conflict protection, private media, backup and clean reco
   const path = items + '/' + id;
   const before = { id, source, mode: 'draft' };
   assert.equal((await a.query(items, { method: 'POST', body: before, session: one })).status, 201);
+  const searched = await a.query(items + '?view=frontmatter&q=' + encodeURIComponent('仅用于测试'), { session: one });
+  assert.equal(searched.status, 200);
+  const [listed] = (await searched.json()).entries;
+  assert.match(listed.summary, /^---\ntitle: 隔离日记[\s\S]*\n---\n$/);
+  assert.doesNotMatch(listed.summary, /仅用于测试/);
+  const [legacy] = (await (await a.query(items, { session: one })).json()).entries;
+  assert.equal(legacy.summary, source);
   const sent = await a.query(path + '/media', { method: 'POST', body: syntheticPng, session: one });
   assert.equal(sent.status, 201);
   const { url } = await sent.json();

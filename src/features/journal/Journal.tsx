@@ -97,7 +97,12 @@ export default function Journal({ colophon }: { colophon: EditorColophonGroup[] 
     const controller = new AbortController();
     const timer = setTimeout(
       () => {
-        const params = new URLSearchParams({ q: query, trash: trash ? '1' : '0', offset: String(page * 50) });
+        const params = new URLSearchParams({
+          view: 'frontmatter',
+          q: query,
+          trash: trash ? '1' : '0',
+          offset: String(page * 50),
+        });
         void request<{ entries: JournalSummary[]; more: boolean }>('entries?' + params, 'GET', undefined, controller.signal)
           .then((result) => {
             if (!controller.signal.aborted) {

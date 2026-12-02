@@ -8,6 +8,10 @@ export interface EditorDocument {
 
 const frontmatterPattern = /^(?:\uFEFF)?---\r?\n((?:[\s\S]*?\r?\n)?)---(?:\r?\n|$)/;
 
+export function editorFrontmatterSource(source: string): string {
+  return frontmatterPattern.exec(source)?.[0] ?? '';
+}
+
 export function parseEditorDocument(source: string): EditorDocument {
   const match = frontmatterPattern.exec(source);
   if (!match) return { body: source, data: {} };

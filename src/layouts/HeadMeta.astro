@@ -23,6 +23,7 @@ import { defaultLocale, getAlternateUrl, getHtmlLang, isI18nEnabled, localeList,
 
 const { meta } = Astro.props;
 const { locale, title, description, openGraph, robots, includeLocaleAlternates = true } = meta;
+const isHome = Astro.url.pathname.replace(/\/$/, '') === localizedPath('/', locale).replace(/\/$/, '');
 
 const resolveAbsoluteUrl = (value: string | undefined) => (value ? new URL(value, Astro.site).href : undefined);
 
@@ -68,7 +69,7 @@ const portraitHero =
 {heroImages.length > 0 && <link rel="preload" as="image" type="image/avif" media={portraitHero ? wideHeroMedia : undefined} imagesrcset={heroImages.map(({ width, image }) => `${image.src} ${width}w`).join(', ')} imagesizes="100vw" fetchpriority="high" />}
 {portraitHero && <link rel="preload" as="image" type="image/avif" media={portraitHeroMedia} href={portraitHero.src} imagesrcset={portraitHero.srcSet.attribute} fetchpriority="high" />}
 {runtimeHero && <link rel="preload" as="image" type="image/webp" imagesrcset={defaultHeroSrcset} imagesizes="100vw" fetchpriority="high" />}
-<RoundedFonts locale={locale} />
+<RoundedFonts locale={locale} includeChillBold={!isHome} />
 
 <!-- SEO 元数据由 astro-seo 管理 -->
 <SEO

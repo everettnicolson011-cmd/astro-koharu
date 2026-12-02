@@ -7,9 +7,10 @@ interface Props extends HTMLAttributes<'img'> {
   src: string;
   alt: string;
   maxWidth?: number;
+  candidateWidths?: number[];
 }
 
-const { src, alt, maxWidth = 1600, ...attributes } = Astro.props;
+const { src, alt, maxWidth = 1600, candidateWidths, ...attributes } = Astro.props;
 const image = await resolveResponsiveImage(src, maxWidth);
 ---
 
@@ -20,7 +21,7 @@ const image = await resolveResponsiveImage(src, maxWidth);
     alt={alt}
     width={image.width}
     height={undefined}
-    widths={image.widths}
+    widths={candidateWidths ? [...new Set([...candidateWidths.filter((width) => width < image.width), image.width])] : image.widths}
     formats={['avif']}
     fallbackFormat="webp"
     quality={responsiveImageQuality}

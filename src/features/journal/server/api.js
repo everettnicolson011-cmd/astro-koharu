@@ -1,3 +1,4 @@
+import { editorFrontmatterSource } from '../../editor/document.ts';
 import { exportJournal, restoreJournal } from './backup.js';
 import { change, decode, encode, entryInput, fail, imageFormat, maxImage, mime, readBytes, readJSON, uuid } from './data.js';
 import { advanceRelease, publishedEntries } from './release.js';
@@ -58,7 +59,14 @@ async function run(request, env) {
       query,
       offset,
     ).all();
-    return json({ entries: result.results.slice(0, 50), more: result.results.length > 50 });
+    const entries = result.results.slice(0, 50);
+    return json({
+      entries:
+        url.searchParams.get('view') === 'frontmatter'
+          ? entries.map((entry) => ({ ...entry, summary: editorFrontmatterSource(entry.summary) }))
+          : entries,
+      more: result.results.length > 50,
+    });
   }
   if (!id && method === 'POST') {
     const data = await readJSON(request);
